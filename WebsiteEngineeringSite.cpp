@@ -337,7 +337,7 @@ namespace LiveNet {
         int n = MultiByteToWideChar(CP_UTF8, 0, s.c_str(), -1, nullptr, 0);
         if (n <= 0) return L"";
         std::wstring w(static_cast<size_t>(n), L'\0');
-        MultiByteToWideChar(CP_UTF8, 0, s.c_str(), -1, w.data(), n);
+        MultiByteToWideChar(CP_UTF8, 0, s.c_str(), -1, &w[0], n);
         if (!w.empty() && w.back() == L'\0') w.pop_back();
         return w;
     }
@@ -816,7 +816,7 @@ public:
         int n = MultiByteToWideChar(CP_UTF8, 0, text.c_str(), -1, nullptr, 0);
         if (n <= 0) return;
         std::wstring wide(static_cast<size_t>(n), L'\0');
-        MultiByteToWideChar(CP_UTF8, 0, text.c_str(), -1, wide.data(), n);
+        MultiByteToWideChar(CP_UTF8, 0, text.c_str(), -1, &wide[0], n);
         voice->Speak(wide.c_str(), SPF_ASYNC | SPF_IS_NOT_XML, nullptr);
 #else
         (void)text;
